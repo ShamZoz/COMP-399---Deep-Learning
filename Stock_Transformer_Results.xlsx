@@ -1,0 +1,94 @@
+
+import pandas as pd
+
+# Dataset summary
+summary = pd.DataFrame({
+    "Category": [
+        "Number of Stocks",
+        "Start Date",
+        "End Date",
+        "Total Records",
+        "Total Sequences",
+        "Number of Features",
+        "Sequence Length"
+    ],
+    "Value": [
+        20,
+        "2005-03-15",
+        "2025-12-30",
+        100265,
+        99685,
+        12,
+        30
+    ]
+})
+
+# Model features
+features = pd.DataFrame({
+    "Features": [
+        "Daily_Return",
+        "Volatility_5",
+        "Volatility_10",
+        "Volatility_20",
+        "SMA_Relative_5",
+        "SMA_Relative_20",
+        "SMA_Relative_50",
+        "RSI_14",
+        "MACD_Relative",
+        "MACD_Signal_Relative",
+        "MACD_Histogram_Relative",
+        "Relative_Volume"
+    ]
+})
+
+# Dataset splits
+splits = pd.DataFrame({
+    "Dataset": ["Training", "Validation", "Testing"],
+    "Sequences": [68425, 15600, 15620],
+    "Sequence Length": [30, 30, 30],
+    "Features": [12, 12, 12]
+})
+
+# Preliminary model performance
+performance = pd.DataFrame({
+    "Model": ["Logistic Regression", "LSTM", "Transformer"],
+    "Accuracy (%)": [52.36, None, 52.33],
+    "Precision (%)": [52.58, None, 52.40],
+    "Recall (%)": [86.02, None, 91.29],
+    "F1 Score (%)": [65.26, None, 66.59]
+})
+
+# Market regimes
+regimes = pd.DataFrame({
+    "Market Regime": ["Bull", "Bear", "Unknown"],
+    "Count": [73980, 24143, 2142]
+})
+
+# Future walk-forward results
+walk_forward = pd.DataFrame(columns=[
+    "Year", "Model", "Market Regime",
+    "Accuracy", "Precision", "Recall",
+    "F1 Score", "ROC-AUC"
+])
+
+# Future economic results
+economic = pd.DataFrame(columns=[
+    "Year", "Model", "Total Return",
+    "Sharpe Ratio", "Maximum Drawdown"
+])
+
+# Export everything into one Excel workbook
+with pd.ExcelWriter(
+    "Stock_Transformer_Results.xlsx",
+    engine="openpyxl"
+) as writer:
+
+    summary.to_excel(writer, sheet_name="Dataset Summary", index=False)
+    features.to_excel(writer, sheet_name="Model Features", index=False)
+    splits.to_excel(writer, sheet_name="Dataset Splits", index=False)
+    performance.to_excel(writer, sheet_name="Model Performance", index=False)
+    regimes.to_excel(writer, sheet_name="Market Regimes", index=False)
+    walk_forward.to_excel(writer, sheet_name="Walk-Forward Results", index=False)
+    economic.to_excel(writer, sheet_name="Economic Performance", index=False)
+
+print("Excel workbook created successfully!")
