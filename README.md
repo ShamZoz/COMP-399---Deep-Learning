@@ -1,2 +1,1 @@
-# COMP-399---Deep-Learning
-Stock Transformer Project
+An independent deep learning research project comparing Transformer, LSTM, and Logistic Regression models for stock movement prediction across market regimes using leakage-free walk-forward evaluation.
