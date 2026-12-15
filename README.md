@@ -107,12 +107,15 @@ Planned economic performance metrics include:
 
 ## Running the Project
 
-Run the walk-forward evaluation pipeline:
+Run the prepare sequence to see the different sequences of the model
+Run the feature engineering program to start to see how the model functions
 
 ```bash
-python3 walk_forward.py
+python3 prepare_sequences.py
 ```
-
+```bash
+python3 feature_engineering.py
+```
 ## Project Status
 
 Currently in development as an undergraduate independent research study at Bridgewater State University.
