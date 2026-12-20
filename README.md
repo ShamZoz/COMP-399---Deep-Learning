@@ -49,16 +49,17 @@ This research compares three machine learning architectures:
 - **Long Short-Term Memory (LSTM):** Recurrent neural network designed to capture temporal dependencies.
 - **Transformer:** Attention-based deep learning architecture designed to identify relationships within sequential financial data.
 
-## Dataset
+Dataset Availability
 
-- 20 publicly traded stocks
-- Historical data from March 2005 through December 2025
-- 100,245 valid labeled observations
-- 99,665 time-series sequences
-- 12 input features
-- 30-day historical sequence windows
-- S&P 500 and VIX market data
+The cleaned and feature-engineered dataset is available directly within this repository:
 
+stock_features_cleaned.csv
+
+The dataset is approximately 47 MB and contains the historical financial data and technical indicators required for model training and evaluation.
+
+The original dataset was sourced from Kaggle and is not included in this repository. However, feature_engineering.py is provided to demonstrate the data preprocessing and feature engineering methodology.
+
+Users working with the provided cleaned dataset can skip the initial feature engineering step and begin by running prepare_sequences.py.
 The prediction target is binary, representing whether a stock's closing price increases or does not increase on the following trading day.
 
 ## Feature Engineering
