@@ -101,7 +101,7 @@ Planned economic performance metrics include:
 - [x] Training-only feature standardization
 - [x] Numerical data-quality verification
 - [x] Walk-forward model training and evaluation
-- [ ] Market regime performance comparison
+- [x] Market regime performance comparison
 - [ ] Economic performance evaluation
 - [ ] Final research analysis
 
