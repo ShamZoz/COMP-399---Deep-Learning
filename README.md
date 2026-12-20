@@ -10,6 +10,37 @@ The objective is to investigate how different predictive models perform across c
 
 How does the predictive and economic performance of Transformer-based stock movement prediction change across market regimes under leakage-free walk-forward evaluation?
 
+## Getting Started
+
+### Prerequisites
+
+- Python 3
+- Git
+- Access to the original historical stock market dataset
+
+### Installation
+
+Clone this repository and navigate to the project directory.
+
+Install the required Python libraries:
+
+`pip install -r requirements.txt`
+
+Place the required dataset files in the project directory before executing the Python scripts.
+
+Follow the execution order below to reproduce the research experiments.
+## Execution Order
+
+1. Run `feature_engineering.py` to preprocess the dataset.
+2. Run `prepare_sequences.py` to construct sequences and train the initial Transformer model.
+3. Run `logistic_baseline.py` to train the baseline model.
+4. Run `train_lstm.py` to train the LSTM model.
+5. Run `evaluate_all_models.py` to compare model performance.
+6. Run `walk_forward.py` to conduct historical out-of-sample evaluation.
+7. Run `market_regime_analysis.py` to evaluate performance across market regimes.
+8. Run `export_results.py` to generate the Excel results workbook.
+
+
 ## Models
 
 This research compares three machine learning architectures:
@@ -55,41 +86,83 @@ An expanding-window approach is implemented to simulate chronological model trai
 - Boundary-date removal to prevent next-day label leakage
 - Target alignment and sequence continuity verification
 
-### Market Regime Analysis
+Market Regime Analysis
+Model performance was evaluated under two market conditions using the 126-trading-day return of the S&P 500 Index:
+- Bull markets: Positive 126-day market return.
+- Bear markets: Zero or negative 126-day market return.
+Each model was evaluated across 55,280 out-of-sample observations:
+- 42,460 bullish market observations (76.81%)
+- 12,820 bearish market observations (23.19%)
+This analysis examines whether predictive performance changes across market conditions.
 
-Model performance will be evaluated under different market conditions, including:
+Evaluation Metrics
 
-- Bull markets
-- Bear markets
-- High-volatility environments
-- Low-volatility environments
+The following classification metrics were used to evaluate predictive performance:
 
-### Evaluation Metrics
+Accuracy
+Precision
+Recall
+F1-score
+Balanced accuracy
+ROC-AUC
 
-Planned predictive performance metrics include:
+A majority-class baseline was also included in the initial model comparison to determine whether the trained models provided an improvement over a simple classification strategy
+## Project Structure
 
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- ROC-AUC
+| File | Description |
+|---|---|
+| `feature_engineering.py` | Preprocesses historical stock market data and calculates technical indicators. |
+| `prepare_sequences.py` | Constructs 30-day sequences, classifies market regimes, standardizes features, splits the dataset, and trains the initial Transformer model. |
+| `logistic_baseline.py` | Trains and evaluates the Logistic Regression baseline model. |
+| `stock_lstm.py` | Defines the Long Short-Term Memory (LSTM) model architecture. |
+| `stock_transformer.py` | Defines the Transformer model architecture using self-attention and positional embeddings. |
+| `train_lstm.py` | Handles LSTM model training and validation. |
+| `evaluate_all_models.py` | Evaluates and compares the three models against a majority-class baseline. |
+| `walk_forward.py` | Conducts expanding-window walk-forward evaluation from 2015 to 2025 and exports predictions and performance metrics. |
+| `market_regime_analysis.py` | Compares model performance under bullish and bearish market conditions. |
+| `export_results.py` | Exports research findings and performance metrics into an Excel workbook. |
 
-Planned economic performance metrics include:
-
-- Strategy returns
-- Sharpe ratio
-- Maximum drawdown
-- Portfolio turnover
-
-## Technologies Used
+## Technologies and Libraries
 
 - Python
+- PyTorch
+- Scikit-learn
 - Pandas
 - NumPy
-- Scikit-learn
-- PyTorch
 - Matplotlib
+- OpenPyXL
 
+## Key Research Findings
+
+- Completed 33 model-year evaluations across 11 annual walk-forward testing periods.
+- Evaluated 165,840 model predictions across bullish and bearish market conditions.
+- Logistic Regression achieved the highest ROC-AUC during bullish market conditions (0.5115).
+- LSTM achieved the highest ROC-AUC during bearish market conditions (0.5134).
+- The Transformer achieved the highest classification accuracy during bearish market conditions (52.79%).
+- All three models demonstrated limited predictive discrimination, with ROC-AUC and balanced accuracy scores generally remaining close to 0.50.
+- Increased model complexity did not consistently lead to improved predictive performance.
+
+### Market Regime Results
+
+| Model | Market Regime | Accuracy | Balanced Accuracy | ROC-AUC |
+|---|---|---:|---:|---:|
+| Logistic Regression | Bull | 52.41% | 50.49% | 0.5115 |
+| Logistic Regression | Bear | 52.75% | 50.81% | 0.5083 |
+| LSTM | Bull | 52.11% | 50.44% | 0.5103 |
+| LSTM | Bear | 52.64% | 50.84% | 0.5134 |
+| Transformer | Bull | 52.14% | 50.30% | 0.5075 |
+| Transformer | Bear | 52.79% | 50.84% | 0.4986 |
+
+
+
+
+
+## Future Work
+
+- Economic performance evaluation through backtesting.
+- Transaction cost analysis and risk-adjusted performance metrics.
+- Interactive dashboard for non-technical audiences.
+- Exploration of alternative market regime classifications and model configurations.
 ## Current Progress
 
 - [x] Historical data collection
@@ -105,17 +178,7 @@ Planned economic performance metrics include:
 - [ ] Economic performance evaluation
 - [ ] Final research analysis
 
-## Running the Project
 
-Run the prepare sequence to see the different sequences of the model
-Run the feature engineering program to start to see how the model functions
-
-```bash
-python3 prepare_sequences.py
-```
-```bash
-python3 feature_engineering.py
-```
 ## Project Status
 
 Currently in development as an undergraduate independent research study at Bridgewater State University.
